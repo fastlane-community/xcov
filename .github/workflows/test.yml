@@ -10,12 +10,17 @@ jobs:
   rake-test:
     name: Run Rake tests
     runs-on: macos-26
+    # A Ruby preview can fail without failing the run
+    continue-on-error: ${{ matrix.preview == true }}
     strategy:
       matrix:
         ruby:
           - "3.4"
           - "3.3"
           - "3.2"
+        include:
+          - ruby: "4.1.0-preview2"
+            preview: true
 
     steps:
       - uses: actions/checkout@v7
